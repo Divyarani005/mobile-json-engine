@@ -1,0 +1,112 @@
+{
+  "app": { "name": "To-Do", "initialPage": "home" },
+  "data": { "todos": [], "newTodo": "" },
+  "pages": [
+    {
+      "id": "home",
+      "title": "My Tasks",
+      "children": [
+        { "type": "Text", "props": { "variant": "h2", "content": "Welcome Back!" } },
+        { "type": "Input", "props": { "placeholder": "Add a task", "bind": "data.newTodo" } },
+        {
+          "type": "Button",
+          "props": { "label": "Add", "variant": "danger", "disabled": "{{!data.newTodo}}" },
+          "onClick": [
+            {
+              "type": "APPEND_TO_LIST",
+              "payload": { "path": "data.todos", "value": { "title": "{{data.newTodo}}", "done": false } }
+            },
+            { "type": "SET_STATE", "payload": { "newTodo": "" } }
+          ]
+        },
+        {
+          "type": "List",
+          "props": {
+            "data": "{{data.todos}}",
+            "as": "todo",
+            "template": {
+              "type": "Card",
+              "children": [
+                {
+                  "type": "Text",
+                  "props": {
+                    "content": "{{todo.title}}",
+                    "style": { "textDecorationLine": "{{todo.done ? 'line-through' : 'none'}}" }
+                  }
+                },
+                { "type": "Switch", "props": { "label": "Done", "bind": "data.todos.{{index}}.done" } },
+                {
+                  "type": "Button",
+                  "props": { "label": "Delete", "variant": "danger" },
+                  "onClick": [
+                    { "type": "REMOVE_FROM_LIST", "payload": { "path": "data.todos", "index": "{{index}}" } }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        { "type": "Text", "visibleIf": "{{data.todos.length === 0}}", "props": { "content": "No tasks yet." } },
+        {
+          "type": "Button",
+          "props": { "label": "About", "variant": "outline" },
+          "onClick": [{ "type": "NAVIGATE", "payload": { "pageId": "about" } }]
+        },
+        {
+          "type": "Button",
+          "props": { "label": "Help", "variant": "outline" },
+          "onClick": [{ "type": "NAVIGATE", "payload": { "pageId": "help" } }]
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About",
+      "children": [
+        { "type": "Text", "props": { "variant": "h2", "content": "Mobile JSON Engine" } },
+        {
+          "type": "Card",
+          "props": { "title": "What is this?" },
+          "children": [
+            {
+              "type": "Text",
+              "props": { "content": "Every screen in this app is drawn from a JSON file. The engine has no To-Do code in it." }
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "props": { "title": "Your stats" },
+          "children": [
+            { "type": "Text", "props": { "content": "Total tasks: {{data.todos.length}}" } }
+          ]
+        },
+        {
+          "type": "Button",
+          "props": { "label": "Back", "variant": "outline" },
+          "onClick": [{ "type": "GO_BACK", "payload": {} }]
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "title": "Help",
+      "children": [
+        { "type": "Text", "props": { "variant": "h2", "content": "How to use" } },
+        {
+          "type": "Card",
+          "children": [
+            { "type": "Text", "props": { "content": "1. Type a task and tap Add." } },
+            { "type": "Text", "props": { "content": "2. Turn on Done when you finish it." } },
+            { "type": "Text", "props": { "content": "3. Tap Delete to remove it." } }
+          ]
+        },
+        {
+          "type": "Button",
+          "props": { "label": "Back", "variant": "outline" },
+          "onClick": [{ "type": "GO_BACK", "payload": {} }]
+        }
+      ]
+    }
+  ]
+}
